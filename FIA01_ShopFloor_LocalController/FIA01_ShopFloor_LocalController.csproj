@@ -109,6 +109,7 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\WorkStations\ConnectorInspectWorkStation.cs" />
     <Compile Include="Models\WorkStations\ProductWeighingWorkStation.cs" />
     <Compile Include="Models\WorkStations\CellTestWorkStation.cs" />
     <Compile Include="Models\WorkStations\CartonWeighingWorkStation.cs" />

@@ -26,8 +26,10 @@ namespace FIA01_ShopFloor_LocalController
         private ProductionStatusChecker productionStatusChecker;
         private CartonWeighingWorkStation cartonWeighingStation;
         private ProductWeighingWorkStation productWeighingStation;
+        private ConnectorInspectWorkStation connectorInspectStation;
         private string weighingWorkStationConfigUrl;
         private int heartBeat;
+
         public Form1()
         {
             this.InitializeComponent();
@@ -44,6 +46,7 @@ namespace FIA01_ShopFloor_LocalController
             this.gp12Station = new GP12WorkStation(config["GP12WorkStationUrl"]);
             this.cartonWeighingStation = new CartonWeighingWorkStation(config["CartonWeighingWorkStationUrl"]);
             this.productWeighingStation = new ProductWeighingWorkStation(config["ProductWeighingWorkStationUrl"]);
+            this.connectorInspectStation = new ConnectorInspectWorkStation(config["ConnectorInspectStationUrl"]);
             this.productionStatusChecker = new ProductionStatusChecker("database\\local.db");
             this.txtSetWorkOrder.Text = config["WorkOrder"];
             this.txtShowWorkOrder.Text = config["WorkOrder"];
@@ -108,6 +111,8 @@ namespace FIA01_ShopFloor_LocalController
             this.cartonWeighingStation.Start();
             Logger.Syslog("Starting ProductWeighingWorkStation...");
             this.productWeighingStation.Start();
+            Logger.Syslog("Starting ConnectorInspectWorkStation...");
+            this.connectorInspectStation.Start();
             Logger.Syslog("All Workstation started.");
             this.button2.Enabled = true;
             this.button1.Enabled = false;
@@ -127,6 +132,7 @@ namespace FIA01_ShopFloor_LocalController
                 (this.gp12Station , this.pbWSGP12),
                 (this.cartonWeighingStation , this.pbWSCartonWeighing),
                 (this.productWeighingStation , this.pbWSProductWeighing),
+                (this.connectorInspectStation , this.pbWSConnectorInspect),
             };
 
             // 共用邏輯處理
@@ -181,6 +187,8 @@ namespace FIA01_ShopFloor_LocalController
             this.cartonWeighingStation.Stop();
             Logger.Syslog("Stopping ProductWeighingWorkStation...");
             this.productWeighingStation.Stop();
+            Logger.Syslog("Stopping ConnectorInspectWorkStation...");
+            this.connectorInspectStation.Stop();
             Logger.Syslog("All Workstation stopped.");
             this.button1.Enabled = true;
             this.button2.Enabled = false;
@@ -227,6 +235,9 @@ namespace FIA01_ShopFloor_LocalController
             this.lblOkCountWS11.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.productWeighingStation)}";
             this.lblNgCountWS11.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.productWeighingStation)}";
             this.lblYieldCountWS11.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.productWeighingStation).ToString("P2")}";
+            this.lblOkCountWS12.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.connectorInspectStation)}";
+            this.lblNgCountWS12.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.connectorInspectStation)}";
+            this.lblYieldCountWS12.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.connectorInspectStation).ToString("P2")}";
         }
 
         private void btnSetWorkOrder_Click(object sender, EventArgs e)
@@ -335,6 +346,11 @@ namespace FIA01_ShopFloor_LocalController
             {
                 // Logger.Syslog("Heartbeat error: " + ex.Message);
             }
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
