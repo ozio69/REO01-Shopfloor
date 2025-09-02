@@ -23,7 +23,7 @@ namespace FIA01_ShopFloor_LocalController.Models
         /// <returns>CSV 檔案名稱.</returns>
         public override string GetCSVFileName(DateTime date)
         {
-            return $"{date:yyyyMMdd}_FIA01 1S1P tset.csv";
+            return $"{date:yyyyMMdd}_FIA01 1S1P ID100K.csv";
         }
 
         public override List<string> ParseCSV(string filePath, int startLine)

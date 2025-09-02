@@ -297,9 +297,9 @@ namespace FIA01_ShopFloor_LocalController
 
         private void txtSetWorkOrder_TextChanged(object sender, EventArgs e)
         {
-            if (!this.txtSetWorkOrder.Text.StartsWith("5110-"))
+            if (!this.txtSetWorkOrder.Text.StartsWith("5125-"))
             {
-                this.txtSetWorkOrder.Text = "5110-";
+                this.txtSetWorkOrder.Text = "5125-";
             }
         }
 

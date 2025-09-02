@@ -308,7 +308,7 @@ namespace FIA01_ShopFloor_LocalController.Models
             {
                 return "CELL";
             }
-            if (sn.StartsWith("24"))
+            if (sn.StartsWith("2"))
             {
                 return "PCBA";
             }
