@@ -10,6 +10,9 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using System.Net.Http;
+using System.Text.Json;
 
 namespace FIA01_ShopFloor_LocalController.Models
 {
@@ -253,6 +256,35 @@ namespace FIA01_ShopFloor_LocalController.Models
 
         public abstract string FormatUploadJson(string receivedText);
 
+        private string VerificatePcbaTestResult(string pcba_sn)
+        {
+            bool result = false;
+            string url = $"http://192.168.28.37:8800/api/PCBAs/sn?pcbasn={pcba_sn}";
+
+            using (HttpClient client = new HttpClient())
+            {
+                client.Timeout = TimeSpan.FromSeconds(3);
+
+                try
+                {
+                    HttpResponseMessage response = client.GetAsync(url).Result; // 同步呼叫
+                    response.EnsureSuccessStatusCode();
+
+                    string responseBody = response.Content.ReadAsStringAsync().Result; // 同步取回
+                                                                                       // 解析 JSON
+                    using (JsonDocument doc = JsonDocument.Parse(responseBody))
+                    {
+                        result = doc.RootElement.GetProperty("result").GetBoolean();
+                    }
+                }
+                catch (AggregateException ae)
+                {
+                    return "APIERROR";
+                }
+            }
+            return result ? "PCBA" : "UNTESTED";
+        }
+
         // 處理客戶端連線
         private void HandleClient(Socket clientSocket)
         {
@@ -310,7 +342,7 @@ namespace FIA01_ShopFloor_LocalController.Models
             }
             if (sn.StartsWith("2"))
             {
-                return "PCBA";
+                return this.VerificatePcbaTestResult(sn);
             }
             return "INVALID";
         }

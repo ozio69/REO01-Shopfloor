@@ -43,6 +43,9 @@ namespace FIA01_ShopFloor_LocalController
             this.button1 = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.materialCard10 = new MaterialSkin.Controls.MaterialCard();
+            this.pbWSConnectorInspect = new System.Windows.Forms.PictureBox();
+            this.lblWSConnectorInspect = new System.Windows.Forms.Label();
             this.materialCard9 = new MaterialSkin.Controls.MaterialCard();
             this.pbWSProductWeighing = new System.Windows.Forms.PictureBox();
             this.label37 = new System.Windows.Forms.Label();
@@ -78,12 +81,14 @@ namespace FIA01_ShopFloor_LocalController
             this.lblWSUltraSonic = new System.Windows.Forms.Label();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+            this.lblYieldCountWS12 = new System.Windows.Forms.Label();
+            this.lblNgCountWS12 = new System.Windows.Forms.Label();
+            this.lblOkCountWS12 = new System.Windows.Forms.Label();
+            this.label39 = new System.Windows.Forms.Label();
+            this.label38 = new System.Windows.Forms.Label();
             this.label57 = new System.Windows.Forms.Label();
             this.label56 = new System.Windows.Forms.Label();
             this.label55 = new System.Windows.Forms.Label();
-            this.lblYieldCountWS10 = new System.Windows.Forms.Label();
-            this.lblNgCountWS10 = new System.Windows.Forms.Label();
-            this.lblOkCountWS10 = new System.Windows.Forms.Label();
             this.lblYieldCountWS11 = new System.Windows.Forms.Label();
             this.lblNgCountWS11 = new System.Windows.Forms.Label();
             this.lblOkCountWS11 = new System.Windows.Forms.Label();
@@ -130,7 +135,6 @@ namespace FIA01_ShopFloor_LocalController
             this.label21 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
-            this.label24 = new System.Windows.Forms.Label();
             this.label30 = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
@@ -138,6 +142,10 @@ namespace FIA01_ShopFloor_LocalController
             this.label33 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
             this.label36 = new System.Windows.Forms.Label();
+            this.label24 = new System.Windows.Forms.Label();
+            this.lblYieldCountWS10 = new System.Windows.Forms.Label();
+            this.lblNgCountWS10 = new System.Windows.Forms.Label();
+            this.lblOkCountWS10 = new System.Windows.Forms.Label();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.virtualKeyboard1 = new FIA01_ShopFloor_LocalController.VirtualKeyboard();
             this.btnSetWorkOrder = new System.Windows.Forms.Button();
@@ -147,20 +155,14 @@ namespace FIA01_ShopFloor_LocalController
             this.lblDatetime = new System.Windows.Forms.Label();
             this.hbWorker = new System.ComponentModel.BackgroundWorker();
             this.lblHeartBeat = new System.Windows.Forms.Label();
-            this.materialCard10 = new MaterialSkin.Controls.MaterialCard();
-            this.pbWSConnectorInspect = new System.Windows.Forms.PictureBox();
-            this.lblWSConnectorInspect = new System.Windows.Forms.Label();
-            this.label38 = new System.Windows.Forms.Label();
-            this.label39 = new System.Windows.Forms.Label();
-            this.lblOkCountWS12 = new System.Windows.Forms.Label();
-            this.lblNgCountWS12 = new System.Windows.Forms.Label();
-            this.lblYieldCountWS12 = new System.Windows.Forms.Label();
             this.materialCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSPCBA)).BeginInit();
             this.materialCard2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSCell)).BeginInit();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            this.materialCard10.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWSConnectorInspect)).BeginInit();
             this.materialCard9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSProductWeighing)).BeginInit();
             this.materialCard8.SuspendLayout();
@@ -180,8 +182,6 @@ namespace FIA01_ShopFloor_LocalController
             this.tabPage3.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tabPage2.SuspendLayout();
-            this.materialCard10.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbWSConnectorInspect)).BeginInit();
             this.SuspendLayout();
             // 
             // update_ui
@@ -330,6 +330,41 @@ namespace FIA01_ShopFloor_LocalController
             this.tabPage1.Text = "系統概覽";
             this.tabPage1.UseVisualStyleBackColor = true;
             this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
+            // 
+            // materialCard10
+            // 
+            this.materialCard10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard10.Controls.Add(this.pbWSConnectorInspect);
+            this.materialCard10.Controls.Add(this.lblWSConnectorInspect);
+            this.materialCard10.Depth = 0;
+            this.materialCard10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.materialCard10.Location = new System.Drawing.Point(1075, 132);
+            this.materialCard10.Margin = new System.Windows.Forms.Padding(14);
+            this.materialCard10.MouseState = MaterialSkin.MouseState.HOVER;
+            this.materialCard10.Name = "materialCard10";
+            this.materialCard10.Padding = new System.Windows.Forms.Padding(14);
+            this.materialCard10.Size = new System.Drawing.Size(169, 75);
+            this.materialCard10.TabIndex = 15;
+            // 
+            // pbWSConnectorInspect
+            // 
+            this.pbWSConnectorInspect.BackgroundImage = global::FIA01_ShopFloor_LocalController.Properties.Resources.yellow_light_filled_128x128;
+            this.pbWSConnectorInspect.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pbWSConnectorInspect.Location = new System.Drawing.Point(121, 13);
+            this.pbWSConnectorInspect.Name = "pbWSConnectorInspect";
+            this.pbWSConnectorInspect.Size = new System.Drawing.Size(35, 48);
+            this.pbWSConnectorInspect.TabIndex = 5;
+            this.pbWSConnectorInspect.TabStop = false;
+            // 
+            // lblWSConnectorInspect
+            // 
+            this.lblWSConnectorInspect.AutoSize = true;
+            this.lblWSConnectorInspect.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lblWSConnectorInspect.Location = new System.Drawing.Point(5, 23);
+            this.lblWSConnectorInspect.Name = "lblWSConnectorInspect";
+            this.lblWSConnectorInspect.Size = new System.Drawing.Size(117, 26);
+            this.lblWSConnectorInspect.TabIndex = 6;
+            this.lblWSConnectorInspect.Text = "連接器檢測";
             // 
             // materialCard9
             // 
@@ -813,6 +848,58 @@ namespace FIA01_ShopFloor_LocalController
             this.tableLayoutPanel2.Size = new System.Drawing.Size(961, 420);
             this.tableLayoutPanel2.TabIndex = 15;
             // 
+            // lblYieldCountWS12
+            // 
+            this.lblYieldCountWS12.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblYieldCountWS12.AutoSize = true;
+            this.lblYieldCountWS12.Location = new System.Drawing.Point(810, 353);
+            this.lblYieldCountWS12.Name = "lblYieldCountWS12";
+            this.lblYieldCountWS12.Size = new System.Drawing.Size(84, 31);
+            this.lblYieldCountWS12.TabIndex = 69;
+            this.lblYieldCountWS12.Text = "0.00%";
+            // 
+            // lblNgCountWS12
+            // 
+            this.lblNgCountWS12.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblNgCountWS12.AutoSize = true;
+            this.lblNgCountWS12.ForeColor = System.Drawing.Color.Red;
+            this.lblNgCountWS12.Location = new System.Drawing.Point(657, 353);
+            this.lblNgCountWS12.Name = "lblNgCountWS12";
+            this.lblNgCountWS12.Size = new System.Drawing.Size(28, 31);
+            this.lblNgCountWS12.TabIndex = 68;
+            this.lblNgCountWS12.Text = "0";
+            // 
+            // lblOkCountWS12
+            // 
+            this.lblOkCountWS12.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblOkCountWS12.AutoSize = true;
+            this.lblOkCountWS12.ForeColor = System.Drawing.Color.LimeGreen;
+            this.lblOkCountWS12.Location = new System.Drawing.Point(514, 353);
+            this.lblOkCountWS12.Name = "lblOkCountWS12";
+            this.lblOkCountWS12.Size = new System.Drawing.Size(28, 31);
+            this.lblOkCountWS12.TabIndex = 67;
+            this.lblOkCountWS12.Text = "0";
+            // 
+            // label39
+            // 
+            this.label39.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.label39.AutoSize = true;
+            this.label39.Location = new System.Drawing.Point(212, 353);
+            this.label39.Name = "label39";
+            this.label39.Size = new System.Drawing.Size(134, 31);
+            this.label39.TabIndex = 66;
+            this.label39.Text = "連接器檢測";
+            // 
+            // label38
+            // 
+            this.label38.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.label38.AutoSize = true;
+            this.label38.Location = new System.Drawing.Point(30, 353);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(42, 31);
+            this.label38.TabIndex = 65;
+            this.label38.Text = "12";
+            // 
             // label57
             // 
             this.label57.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -842,38 +929,6 @@ namespace FIA01_ShopFloor_LocalController
             this.label55.Size = new System.Drawing.Size(24, 31);
             this.label55.TabIndex = 62;
             this.label55.Text = "-";
-            // 
-            // lblYieldCountWS10
-            // 
-            this.lblYieldCountWS10.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblYieldCountWS10.AutoSize = true;
-            this.lblYieldCountWS10.Location = new System.Drawing.Point(810, 386);
-            this.lblYieldCountWS10.Name = "lblYieldCountWS10";
-            this.lblYieldCountWS10.Size = new System.Drawing.Size(84, 31);
-            this.lblYieldCountWS10.TabIndex = 61;
-            this.lblYieldCountWS10.Text = "0.00%";
-            // 
-            // lblNgCountWS10
-            // 
-            this.lblNgCountWS10.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblNgCountWS10.AutoSize = true;
-            this.lblNgCountWS10.ForeColor = System.Drawing.Color.Red;
-            this.lblNgCountWS10.Location = new System.Drawing.Point(657, 386);
-            this.lblNgCountWS10.Name = "lblNgCountWS10";
-            this.lblNgCountWS10.Size = new System.Drawing.Size(28, 31);
-            this.lblNgCountWS10.TabIndex = 60;
-            this.lblNgCountWS10.Text = "0";
-            // 
-            // lblOkCountWS10
-            // 
-            this.lblOkCountWS10.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblOkCountWS10.AutoSize = true;
-            this.lblOkCountWS10.ForeColor = System.Drawing.Color.LimeGreen;
-            this.lblOkCountWS10.Location = new System.Drawing.Point(514, 386);
-            this.lblOkCountWS10.Name = "lblOkCountWS10";
-            this.lblOkCountWS10.Size = new System.Drawing.Size(28, 31);
-            this.lblOkCountWS10.TabIndex = 59;
-            this.lblOkCountWS10.Text = "0";
             // 
             // lblYieldCountWS11
             // 
@@ -1353,16 +1408,6 @@ namespace FIA01_ShopFloor_LocalController
             this.label23.TabIndex = 24;
             this.label23.Text = "8";
             // 
-            // label24
-            // 
-            this.label24.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.label24.AutoSize = true;
-            this.label24.Location = new System.Drawing.Point(30, 386);
-            this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(42, 31);
-            this.label24.TabIndex = 25;
-            this.label24.Text = "10";
-            // 
             // label30
             // 
             this.label30.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -1432,6 +1477,48 @@ namespace FIA01_ShopFloor_LocalController
             this.label36.Size = new System.Drawing.Size(110, 31);
             this.label36.TabIndex = 37;
             this.label36.Text = "整箱秤重";
+            // 
+            // label24
+            // 
+            this.label24.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.label24.AutoSize = true;
+            this.label24.Location = new System.Drawing.Point(30, 386);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(42, 31);
+            this.label24.TabIndex = 25;
+            this.label24.Text = "10";
+            // 
+            // lblYieldCountWS10
+            // 
+            this.lblYieldCountWS10.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblYieldCountWS10.AutoSize = true;
+            this.lblYieldCountWS10.Location = new System.Drawing.Point(810, 386);
+            this.lblYieldCountWS10.Name = "lblYieldCountWS10";
+            this.lblYieldCountWS10.Size = new System.Drawing.Size(84, 31);
+            this.lblYieldCountWS10.TabIndex = 61;
+            this.lblYieldCountWS10.Text = "0.00%";
+            // 
+            // lblNgCountWS10
+            // 
+            this.lblNgCountWS10.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblNgCountWS10.AutoSize = true;
+            this.lblNgCountWS10.ForeColor = System.Drawing.Color.Red;
+            this.lblNgCountWS10.Location = new System.Drawing.Point(657, 386);
+            this.lblNgCountWS10.Name = "lblNgCountWS10";
+            this.lblNgCountWS10.Size = new System.Drawing.Size(28, 31);
+            this.lblNgCountWS10.TabIndex = 60;
+            this.lblNgCountWS10.Text = "0";
+            // 
+            // lblOkCountWS10
+            // 
+            this.lblOkCountWS10.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.lblOkCountWS10.AutoSize = true;
+            this.lblOkCountWS10.ForeColor = System.Drawing.Color.LimeGreen;
+            this.lblOkCountWS10.Location = new System.Drawing.Point(514, 386);
+            this.lblOkCountWS10.Name = "lblOkCountWS10";
+            this.lblOkCountWS10.Size = new System.Drawing.Size(28, 31);
+            this.lblOkCountWS10.TabIndex = 59;
+            this.lblOkCountWS10.Text = "0";
             // 
             // tabPage2
             // 
@@ -1514,93 +1601,6 @@ namespace FIA01_ShopFloor_LocalController
             this.lblHeartBeat.TabIndex = 18;
             this.lblHeartBeat.Text = "HeartBeat: 0";
             // 
-            // materialCard10
-            // 
-            this.materialCard10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.materialCard10.Controls.Add(this.pbWSConnectorInspect);
-            this.materialCard10.Controls.Add(this.lblWSConnectorInspect);
-            this.materialCard10.Depth = 0;
-            this.materialCard10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.materialCard10.Location = new System.Drawing.Point(1075, 132);
-            this.materialCard10.Margin = new System.Windows.Forms.Padding(14);
-            this.materialCard10.MouseState = MaterialSkin.MouseState.HOVER;
-            this.materialCard10.Name = "materialCard10";
-            this.materialCard10.Padding = new System.Windows.Forms.Padding(14);
-            this.materialCard10.Size = new System.Drawing.Size(169, 75);
-            this.materialCard10.TabIndex = 15;
-            // 
-            // pbWSConnectorInspect
-            // 
-            this.pbWSConnectorInspect.BackgroundImage = global::FIA01_ShopFloor_LocalController.Properties.Resources.yellow_light_filled_128x128;
-            this.pbWSConnectorInspect.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pbWSConnectorInspect.Location = new System.Drawing.Point(121, 13);
-            this.pbWSConnectorInspect.Name = "pbWSConnectorInspect";
-            this.pbWSConnectorInspect.Size = new System.Drawing.Size(35, 48);
-            this.pbWSConnectorInspect.TabIndex = 5;
-            this.pbWSConnectorInspect.TabStop = false;
-            // 
-            // lblWSConnectorInspect
-            // 
-            this.lblWSConnectorInspect.AutoSize = true;
-            this.lblWSConnectorInspect.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.lblWSConnectorInspect.Location = new System.Drawing.Point(5, 23);
-            this.lblWSConnectorInspect.Name = "lblWSConnectorInspect";
-            this.lblWSConnectorInspect.Size = new System.Drawing.Size(117, 26);
-            this.lblWSConnectorInspect.TabIndex = 6;
-            this.lblWSConnectorInspect.Text = "連接器檢測";
-            // 
-            // label38
-            // 
-            this.label38.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.label38.AutoSize = true;
-            this.label38.Location = new System.Drawing.Point(30, 353);
-            this.label38.Name = "label38";
-            this.label38.Size = new System.Drawing.Size(42, 31);
-            this.label38.TabIndex = 65;
-            this.label38.Text = "12";
-            // 
-            // label39
-            // 
-            this.label39.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.label39.AutoSize = true;
-            this.label39.Location = new System.Drawing.Point(212, 353);
-            this.label39.Name = "label39";
-            this.label39.Size = new System.Drawing.Size(134, 31);
-            this.label39.TabIndex = 66;
-            this.label39.Text = "連接器檢測";
-            // 
-            // lblOkCountWS12
-            // 
-            this.lblOkCountWS12.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblOkCountWS12.AutoSize = true;
-            this.lblOkCountWS12.ForeColor = System.Drawing.Color.LimeGreen;
-            this.lblOkCountWS12.Location = new System.Drawing.Point(514, 353);
-            this.lblOkCountWS12.Name = "lblOkCountWS12";
-            this.lblOkCountWS12.Size = new System.Drawing.Size(28, 31);
-            this.lblOkCountWS12.TabIndex = 67;
-            this.lblOkCountWS12.Text = "0";
-            // 
-            // lblNgCountWS12
-            // 
-            this.lblNgCountWS12.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblNgCountWS12.AutoSize = true;
-            this.lblNgCountWS12.ForeColor = System.Drawing.Color.Red;
-            this.lblNgCountWS12.Location = new System.Drawing.Point(657, 353);
-            this.lblNgCountWS12.Name = "lblNgCountWS12";
-            this.lblNgCountWS12.Size = new System.Drawing.Size(28, 31);
-            this.lblNgCountWS12.TabIndex = 68;
-            this.lblNgCountWS12.Text = "0";
-            // 
-            // lblYieldCountWS12
-            // 
-            this.lblYieldCountWS12.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.lblYieldCountWS12.AutoSize = true;
-            this.lblYieldCountWS12.Location = new System.Drawing.Point(810, 353);
-            this.lblYieldCountWS12.Name = "lblYieldCountWS12";
-            this.lblYieldCountWS12.Size = new System.Drawing.Size(84, 31);
-            this.lblYieldCountWS12.TabIndex = 69;
-            this.lblYieldCountWS12.Text = "0.00%";
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1611,7 +1611,7 @@ namespace FIA01_ShopFloor_LocalController
             this.Controls.Add(this.tabControl1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
-            this.Text = "FIA01 ShopFloor LocalController V1.0";
+            this.Text = "FIA01 ShopFloor LocalController V1.1";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.materialCard1.ResumeLayout(false);
             this.materialCard1.PerformLayout();
@@ -1621,6 +1621,9 @@ namespace FIA01_ShopFloor_LocalController
             ((System.ComponentModel.ISupportInitialize)(this.pbWSCell)).EndInit();
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
+            this.materialCard10.ResumeLayout(false);
+            this.materialCard10.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWSConnectorInspect)).EndInit();
             this.materialCard9.ResumeLayout(false);
             this.materialCard9.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSProductWeighing)).EndInit();
@@ -1651,9 +1654,6 @@ namespace FIA01_ShopFloor_LocalController
             this.tableLayoutPanel2.PerformLayout();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
-            this.materialCard10.ResumeLayout(false);
-            this.materialCard10.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pbWSConnectorInspect)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
