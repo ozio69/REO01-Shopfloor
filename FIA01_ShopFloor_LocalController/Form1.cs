@@ -22,11 +22,13 @@ namespace FIA01_ShopFloor_LocalController
         private LabelPasteWorkStation labpstStation;
         private LabelCheckWorkStation labchkStation;
         private FinalTestWorkStation ftStation;
-        private GP12WorkStation gp12Station;
+        private GP12WorkStation gp12Station;        
         private ProductionStatusChecker productionStatusChecker;
         private CartonWeighingWorkStation cartonWeighingStation;
         private ProductWeighingWorkStation productWeighingStation;
         private ConnectorInspectWorkStation connectorInspectStation;
+        private PalletWorkStation palletStation;
+        private NGWorkStation ngStation;
         private string weighingWorkStationConfigUrl;
         private int heartBeat;
 
@@ -44,6 +46,8 @@ namespace FIA01_ShopFloor_LocalController
             this.labchkStation = new LabelCheckWorkStation(int.Parse(config["LabelCheckWorkStationPort"]));
             this.ftStation = new FinalTestWorkStation(int.Parse(config["FinalTestWorkStationPort"]));
             this.gp12Station = new GP12WorkStation(config["GP12WorkStationUrl"]);
+            this.ngStation = new NGWorkStation(config["NGWorkStationUrl"]);
+            this.palletStation = new PalletWorkStation(config["PalletWorkStationUrl"]);
             this.cartonWeighingStation = new CartonWeighingWorkStation(config["CartonWeighingWorkStationUrl"]);
             this.productWeighingStation = new ProductWeighingWorkStation(config["ProductWeighingWorkStationUrl"]);
             this.connectorInspectStation = new ConnectorInspectWorkStation(config["ConnectorInspectStationUrl"]);
@@ -107,6 +111,10 @@ namespace FIA01_ShopFloor_LocalController
             this.ftStation.Start();
             Logger.Syslog("Starting GP12WorkStation...");
             this.gp12Station.Start();
+            Logger.Syslog("Starting NGWorkStation...");
+            this.ngStation.Start();
+            Logger.Syslog("Starting PalletWorkStation...");
+            this.palletStation.Start();
             Logger.Syslog("Starting CartonWeighingWorkStation...");
             this.cartonWeighingStation.Start();
             Logger.Syslog("Starting ProductWeighingWorkStation...");
@@ -120,7 +128,7 @@ namespace FIA01_ShopFloor_LocalController
 
         private void update_ui_Tick(object sender, EventArgs e)
         {
-            // 建立工作站與對應 PictureBox 的對應列表
+            // 建立工作站與對應 PictureBox(黃紅綠燈號) 的對應列表
             var stationMap = new List<(WorkStation Station, PictureBox PictureBox)>
             {
                 (this.pcbStation, this.pbWSPCBA),
@@ -130,6 +138,8 @@ namespace FIA01_ShopFloor_LocalController
                 (this.labchkStation , this.pbWSLabelcheck),
                 (this.ftStation , this.pbWSFinaltest),
                 (this.gp12Station , this.pbWSGP12),
+                (this.ngStation , this.pbWSNg),
+                (this.palletStation , this.pbWSPallet),
                 (this.cartonWeighingStation , this.pbWSCartonWeighing),
                 (this.productWeighingStation , this.pbWSProductWeighing),
                 (this.connectorInspectStation , this.pbWSConnectorInspect),
@@ -183,6 +193,10 @@ namespace FIA01_ShopFloor_LocalController
             this.ftStation.Stop();
             Logger.Syslog("Stopping GP12WorkStation...");
             this.gp12Station.Stop();
+            Logger.Syslog("Stopping NGWorkStation...");
+            this.ngStation.Stop();
+            Logger.Syslog("Stopping PalletWorkStation...");
+            this.palletStation.Stop();
             Logger.Syslog("Stopping CartonWeighingWorkStation...");
             this.cartonWeighingStation.Stop();
             Logger.Syslog("Stopping ProductWeighingWorkStation...");

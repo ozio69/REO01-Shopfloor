@@ -420,7 +420,7 @@ namespace FIA01_ShopFloor_LocalController.Models
                         else
                         {
                             // 資料表為空，回傳預設值
-                            return ("2024-12-01", "0", 0);
+                            return ("2025-09-01", "0", 0);
                         }
                     }
                 }

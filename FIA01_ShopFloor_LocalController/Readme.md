@@ -27,6 +27,8 @@ FIA01_ShopFloor_LocalController 是一個用於管理和控制生產車間工作站的應用程式。該
 - **FinalTestWorkStation**：成測站，Socket 採集。
 - **CartonWeighingWorkStation**：整箱秤重站，CSV 檔案採集。
 - **ProductWeighingWorkStation**：成品秤重站，CSV 檔案採集。
+- **PalletWorkStation**：打棧板 工作站，CSV 檔案採集。
+- **NGWorkStation**：NG品記錄，CSV 檔案採集。
 
 ## 安裝與使用
 
@@ -64,8 +66,13 @@ GP12      (ID 9):  192.168.28.78
 影像辨識  (ID 8):  192.168.28.74
 連接器辨識 (ID 12): 192.168.28.98
 整箱磅秤   (ID 10): 192.168.28.93
+NG站	   (ID 13): 192.168.28.100
+打棧板站   (ID 14): 192.168.12.109
 
 ## 版本列表
+- **V1.3**
+  - 新增 打棧板站
+	- 
 - **V0.2**
   - 將工單號碼帶入 Cell 測試機
   - 加上心跳機制

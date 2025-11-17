@@ -43,6 +43,12 @@ namespace FIA01_ShopFloor_LocalController
             this.button1 = new System.Windows.Forms.Button();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.materialCard12 = new MaterialSkin.Controls.MaterialCard();
+            this.pbWSPallet = new System.Windows.Forms.PictureBox();
+            this.lblWSPallet = new System.Windows.Forms.Label();
+            this.materialCard11 = new MaterialSkin.Controls.MaterialCard();
+            this.pbWSNg = new System.Windows.Forms.PictureBox();
+            this.lblWSNg = new System.Windows.Forms.Label();
             this.materialCard10 = new MaterialSkin.Controls.MaterialCard();
             this.pbWSConnectorInspect = new System.Windows.Forms.PictureBox();
             this.lblWSConnectorInspect = new System.Windows.Forms.Label();
@@ -147,7 +153,6 @@ namespace FIA01_ShopFloor_LocalController
             this.lblNgCountWS10 = new System.Windows.Forms.Label();
             this.lblOkCountWS10 = new System.Windows.Forms.Label();
             this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.virtualKeyboard1 = new FIA01_ShopFloor_LocalController.VirtualKeyboard();
             this.btnSetWorkOrder = new System.Windows.Forms.Button();
             this.lblWorkOderNum = new System.Windows.Forms.Label();
             this.txtSetWorkOrder = new System.Windows.Forms.TextBox();
@@ -155,12 +160,17 @@ namespace FIA01_ShopFloor_LocalController
             this.lblDatetime = new System.Windows.Forms.Label();
             this.hbWorker = new System.ComponentModel.BackgroundWorker();
             this.lblHeartBeat = new System.Windows.Forms.Label();
+            this.virtualKeyboard1 = new FIA01_ShopFloor_LocalController.VirtualKeyboard();
             this.materialCard1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSPCBA)).BeginInit();
             this.materialCard2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSCell)).BeginInit();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            this.materialCard12.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWSPallet)).BeginInit();
+            this.materialCard11.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWSNg)).BeginInit();
             this.materialCard10.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSConnectorInspect)).BeginInit();
             this.materialCard9.SuspendLayout();
@@ -308,6 +318,8 @@ namespace FIA01_ShopFloor_LocalController
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.materialCard12);
+            this.tabPage1.Controls.Add(this.materialCard11);
             this.tabPage1.Controls.Add(this.materialCard10);
             this.tabPage1.Controls.Add(this.materialCard9);
             this.tabPage1.Controls.Add(this.materialCard8);
@@ -330,6 +342,76 @@ namespace FIA01_ShopFloor_LocalController
             this.tabPage1.Text = "系統概覽";
             this.tabPage1.UseVisualStyleBackColor = true;
             this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
+            // 
+            // materialCard12
+            // 
+            this.materialCard12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard12.Controls.Add(this.pbWSPallet);
+            this.materialCard12.Controls.Add(this.lblWSPallet);
+            this.materialCard12.Depth = 0;
+            this.materialCard12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.materialCard12.Location = new System.Drawing.Point(1075, 339);
+            this.materialCard12.Margin = new System.Windows.Forms.Padding(14);
+            this.materialCard12.MouseState = MaterialSkin.MouseState.HOVER;
+            this.materialCard12.Name = "materialCard12";
+            this.materialCard12.Padding = new System.Windows.Forms.Padding(14);
+            this.materialCard12.Size = new System.Drawing.Size(169, 75);
+            this.materialCard12.TabIndex = 9;
+            // 
+            // pbWSPallet
+            // 
+            this.pbWSPallet.BackgroundImage = global::FIA01_ShopFloor_LocalController.Properties.Resources.yellow_light_filled_128x128;
+            this.pbWSPallet.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pbWSPallet.Location = new System.Drawing.Point(121, 13);
+            this.pbWSPallet.Name = "pbWSPallet";
+            this.pbWSPallet.Size = new System.Drawing.Size(35, 48);
+            this.pbWSPallet.TabIndex = 5;
+            this.pbWSPallet.TabStop = false;
+            // 
+            // lblWSPallet
+            // 
+            this.lblWSPallet.AutoSize = true;
+            this.lblWSPallet.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lblWSPallet.Location = new System.Drawing.Point(5, 23);
+            this.lblWSPallet.Name = "lblWSPallet";
+            this.lblWSPallet.Size = new System.Drawing.Size(75, 26);
+            this.lblWSPallet.TabIndex = 6;
+            this.lblWSPallet.Text = "打棧板";
+            // 
+            // materialCard11
+            // 
+            this.materialCard11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.materialCard11.Controls.Add(this.pbWSNg);
+            this.materialCard11.Controls.Add(this.lblWSNg);
+            this.materialCard11.Depth = 0;
+            this.materialCard11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.materialCard11.Location = new System.Drawing.Point(1075, 441);
+            this.materialCard11.Margin = new System.Windows.Forms.Padding(14);
+            this.materialCard11.MouseState = MaterialSkin.MouseState.HOVER;
+            this.materialCard11.Name = "materialCard11";
+            this.materialCard11.Padding = new System.Windows.Forms.Padding(14);
+            this.materialCard11.Size = new System.Drawing.Size(169, 75);
+            this.materialCard11.TabIndex = 9;
+            // 
+            // pbWSNg
+            // 
+            this.pbWSNg.BackgroundImage = global::FIA01_ShopFloor_LocalController.Properties.Resources.yellow_light_filled_128x128;
+            this.pbWSNg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pbWSNg.Location = new System.Drawing.Point(121, 13);
+            this.pbWSNg.Name = "pbWSNg";
+            this.pbWSNg.Size = new System.Drawing.Size(35, 48);
+            this.pbWSNg.TabIndex = 5;
+            this.pbWSNg.TabStop = false;
+            // 
+            // lblWSNg
+            // 
+            this.lblWSNg.AutoSize = true;
+            this.lblWSNg.Font = new System.Drawing.Font("微軟正黑體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lblWSNg.Location = new System.Drawing.Point(5, 23);
+            this.lblWSNg.Name = "lblWSNg";
+            this.lblWSNg.Size = new System.Drawing.Size(92, 26);
+            this.lblWSNg.TabIndex = 6;
+            this.lblWSNg.Text = "NG 記錄";
             // 
             // materialCard10
             // 
@@ -1534,15 +1616,6 @@ namespace FIA01_ShopFloor_LocalController
             this.tabPage2.Text = "系統設定";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
-            // virtualKeyboard1
-            // 
-            this.virtualKeyboard1.Location = new System.Drawing.Point(41, 98);
-            this.virtualKeyboard1.Margin = new System.Windows.Forms.Padding(8);
-            this.virtualKeyboard1.Name = "virtualKeyboard1";
-            this.virtualKeyboard1.Size = new System.Drawing.Size(1183, 365);
-            this.virtualKeyboard1.TabIndex = 3;
-            this.virtualKeyboard1.TargetControl = null;
-            // 
             // btnSetWorkOrder
             // 
             this.btnSetWorkOrder.Location = new System.Drawing.Point(665, 33);
@@ -1601,6 +1674,15 @@ namespace FIA01_ShopFloor_LocalController
             this.lblHeartBeat.TabIndex = 18;
             this.lblHeartBeat.Text = "HeartBeat: 0";
             // 
+            // virtualKeyboard1
+            // 
+            this.virtualKeyboard1.Location = new System.Drawing.Point(41, 98);
+            this.virtualKeyboard1.Margin = new System.Windows.Forms.Padding(8);
+            this.virtualKeyboard1.Name = "virtualKeyboard1";
+            this.virtualKeyboard1.Size = new System.Drawing.Size(1183, 365);
+            this.virtualKeyboard1.TabIndex = 3;
+            this.virtualKeyboard1.TargetControl = null;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
@@ -1611,7 +1693,7 @@ namespace FIA01_ShopFloor_LocalController
             this.Controls.Add(this.tabControl1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
-            this.Text = "FIA01 ShopFloor LocalController V1.1";
+            this.Text = "FIA01 ShopFloor LocalController V1.3";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.materialCard1.ResumeLayout(false);
             this.materialCard1.PerformLayout();
@@ -1621,6 +1703,12 @@ namespace FIA01_ShopFloor_LocalController
             ((System.ComponentModel.ISupportInitialize)(this.pbWSCell)).EndInit();
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
+            this.materialCard12.ResumeLayout(false);
+            this.materialCard12.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWSPallet)).EndInit();
+            this.materialCard11.ResumeLayout(false);
+            this.materialCard11.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbWSNg)).EndInit();
             this.materialCard10.ResumeLayout(false);
             this.materialCard10.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbWSConnectorInspect)).EndInit();
@@ -1784,6 +1872,12 @@ namespace FIA01_ShopFloor_LocalController
         private System.Windows.Forms.Label lblYieldCountWS12;
         private System.Windows.Forms.Label lblNgCountWS12;
         private System.Windows.Forms.Label lblOkCountWS12;
+        private MaterialSkin.Controls.MaterialCard materialCard11;
+        private System.Windows.Forms.PictureBox pbWSNg;
+        private System.Windows.Forms.Label lblWSNg;
+        private MaterialSkin.Controls.MaterialCard materialCard12;
+        private System.Windows.Forms.PictureBox pbWSPallet;
+        private System.Windows.Forms.Label lblWSPallet;
     }
 }
 
