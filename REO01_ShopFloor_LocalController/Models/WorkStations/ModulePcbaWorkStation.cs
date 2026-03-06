@@ -52,17 +52,6 @@ namespace REO01_ShopFloor_LocalController.Models
 
                     while ((line = sr.ReadLine()) != null)
                     {
-                        if (lineIndex < startLine)
-                        {
-                            lineIndex++;
-                            continue;
-                        }
-
-                        if (string.IsNullOrWhiteSpace(line))
-                        {
-                            lineIndex++;
-                            continue;
-                        }
 
                         // 第一個有效行若為 header，先建立 headers
                         if (headers == null)
@@ -78,6 +67,19 @@ namespace REO01_ShopFloor_LocalController.Models
                             lineIndex++;
                             continue;
                         }
+
+                        if (lineIndex < startLine)
+                        {
+                            lineIndex++;
+                            continue;
+                        }
+
+                        if (string.IsNullOrWhiteSpace(line))
+                        {
+                            lineIndex++;
+                            continue;
+                        }
+
 
                         string[] values = SplitCsvLine(line);
 

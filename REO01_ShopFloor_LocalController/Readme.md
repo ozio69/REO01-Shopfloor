@@ -1,3 +1,9 @@
+V1.1<br>
+修正第4、5站資料header解析錯誤問題<br>
+
+V1.0<br>
+初版發行
+
 # REO01_ShopFloor_LocalController
 
 ## 專案簡介

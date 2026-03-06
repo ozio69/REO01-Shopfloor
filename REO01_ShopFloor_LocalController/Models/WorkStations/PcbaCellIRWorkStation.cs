@@ -52,19 +52,6 @@ namespace REO01_ShopFloor_LocalController.Models
 
                     while ((line = sr.ReadLine()) != null)
                     {
-                        // startLine 相容：以檔案實際行號計算（含 header）
-                        if (lineIndex < startLine)
-                        {
-                            lineIndex++;
-                            continue;
-                        }
-
-                        if (string.IsNullOrWhiteSpace(line))
-                        {
-                            lineIndex++;
-                            continue;
-                        }
-
                         // 第一個有效行視為 header
                         if (headers == null)
                         {
@@ -79,6 +66,19 @@ namespace REO01_ShopFloor_LocalController.Models
                             lineIndex++;
                             continue;
                         }
+
+                        // startLine 相容：以檔案實際行號計算（含 header）
+                        if (lineIndex < startLine)
+                        {
+                            lineIndex++;
+                            continue;
+                        }
+
+                        if (string.IsNullOrWhiteSpace(line))
+                        {
+                            lineIndex++;
+                            continue;
+                        }                        
 
                         string[] values = SplitCsvLine(line);
 
