@@ -1,12 +1,3 @@
-V1.11<br>
-修改hearbeat IP http://10.10.32.106:8800/api/heartbeat<br>
-
-V1.1<br>
-修正第4、5站資料header解析錯誤問題<br>
-
-V1.0<br>
-初版發行
-
 # REO01_ShopFloor_LocalController
 
 ## 專案簡介
@@ -68,9 +59,14 @@ PACK組裝  (ID 6):  10.10.128.149(無線,MIS轉址)
 NG站	   (ID 7): 10.10.32.121(有線)
 
 ## 版本列表
+- **V1.13**
+  - 修正S2、S6型別錯誤<br>
 - **V1.12**
-  - 站2、站6各新增1台操作電腦
+  - S2、S6各新增1台操作電腦
 - **V1.11**
-  - Fork FIA01改為REO01
+  - 修改hearbeat IP http://10.10.32.106:8800/api/heartbeat
+- **V1.11**
+  - 修正第4、5站資料header解析錯誤問題<br>
 - **V1.0**
   - 專案初始化
+

@@ -18,12 +18,12 @@ namespace REO01_ShopFloor_LocalController
     {
         private CellTestWorkStation cellStation;
         private ModuleCellWorkStation modulecellStation;
-        private ModuleCellWorkStation modulecellStation2;
+        private ModuleCellWorkStation2 modulecellStation2;
         private ModuleCellIRWorkStation modulecellirStation;
         private ModulePcbaWorkStation modulePcbaStation;
         private PcbaCellIRWorkStation pcbacellirStation;
         private PackModuleWorkStation packmoduleStation;
-        private PackModuleWorkStation packmoduleStation2;
+        private PackModuleWorkStation2 packmoduleStation2;
         private NGWorkStation ngStation;
         private ProductionStatusChecker productionStatusChecker;
         private string weighingWorkStationConfigUrl;
@@ -38,12 +38,12 @@ namespace REO01_ShopFloor_LocalController
 
             this.cellStation = new CellTestWorkStation(config["CellTestWorkStationUrl"]);
             this.modulecellStation = new ModuleCellWorkStation(config["ModuleCellWorkStationUrl"]);
-            this.modulecellStation2 = new ModuleCellWorkStation(config["ModuleCellWorkStation2Url"]);
+            this.modulecellStation2 = new ModuleCellWorkStation2(config["ModuleCellWorkStation2Url"]);
             this.modulecellirStation = new ModuleCellIRWorkStation(config["ModuleCellIRWorkStationUrl"]);
             this.modulePcbaStation = new ModulePcbaWorkStation(config["ModulePcbaWorkStationUrl"]);            
             this.pcbacellirStation = new PcbaCellIRWorkStation(config["PcbaCellIRWorkStationUrl"]);
             this.packmoduleStation = new PackModuleWorkStation(config["PackModuleWorkStationUrl"]);
-            this.packmoduleStation2 = new PackModuleWorkStation(config["PackModuleWorkStation2Url"]);
+            this.packmoduleStation2 = new PackModuleWorkStation2(config["PackModuleWorkStation2Url"]);
 
             this.ngStation = new NGWorkStation(config["NGWorkStationUrl"]);
             this.productionStatusChecker = new ProductionStatusChecker("database\\local.db");
