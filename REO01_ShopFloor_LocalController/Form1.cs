@@ -18,10 +18,12 @@ namespace REO01_ShopFloor_LocalController
     {
         private CellTestWorkStation cellStation;
         private ModuleCellWorkStation modulecellStation;
+        private ModuleCellWorkStation modulecellStation2;
         private ModuleCellIRWorkStation modulecellirStation;
         private ModulePcbaWorkStation modulePcbaStation;
         private PcbaCellIRWorkStation pcbacellirStation;
         private PackModuleWorkStation packmoduleStation;
+        private PackModuleWorkStation packmoduleStation2;
         private NGWorkStation ngStation;
         private ProductionStatusChecker productionStatusChecker;
         private string weighingWorkStationConfigUrl;
@@ -36,10 +38,12 @@ namespace REO01_ShopFloor_LocalController
 
             this.cellStation = new CellTestWorkStation(config["CellTestWorkStationUrl"]);
             this.modulecellStation = new ModuleCellWorkStation(config["ModuleCellWorkStationUrl"]);
+            this.modulecellStation2 = new ModuleCellWorkStation(config["ModuleCellWorkStation2Url"]);
             this.modulecellirStation = new ModuleCellIRWorkStation(config["ModuleCellIRWorkStationUrl"]);
-            this.modulePcbaStation = new ModulePcbaWorkStation(config["ModulePcbaWorkStationUrl"]);
-            this.packmoduleStation = new PackModuleWorkStation(config["PackModuleWorkStationUrl"]);
+            this.modulePcbaStation = new ModulePcbaWorkStation(config["ModulePcbaWorkStationUrl"]);            
             this.pcbacellirStation = new PcbaCellIRWorkStation(config["PcbaCellIRWorkStationUrl"]);
+            this.packmoduleStation = new PackModuleWorkStation(config["PackModuleWorkStationUrl"]);
+            this.packmoduleStation2 = new PackModuleWorkStation(config["PackModuleWorkStation2Url"]);
 
             this.ngStation = new NGWorkStation(config["NGWorkStationUrl"]);
             this.productionStatusChecker = new ProductionStatusChecker("database\\local.db");
@@ -91,15 +95,20 @@ namespace REO01_ShopFloor_LocalController
             this.cellStation.Start();
             Logger.Syslog("Starting ModuleCellWorkStation...");
             this.modulecellStation.Start();            
+            Logger.Syslog("Starting ModuleCellWorkStation2...");
+            this.modulecellStation2.Start();            
+
             Logger.Syslog("Starting ModuleCellIRWorkStation...");
-            this.modulecellirStation.Start();
-            
+            this.modulecellirStation.Start();            
             Logger.Syslog("Starting ModulePcbaWorkStation...");
             this.modulePcbaStation.Start();
             Logger.Syslog("Starting PcbaCellIRWorkStation...");
             this.pcbacellirStation.Start();
+
             Logger.Syslog("Starting PackModuleWorkStation...");
             this.packmoduleStation.Start();
+            Logger.Syslog("Starting PackModuleWorkStation2...");
+            this.packmoduleStation2.Start();
 
             Logger.Syslog("Starting NGWorkStation...");
             this.ngStation.Start();
@@ -115,10 +124,12 @@ namespace REO01_ShopFloor_LocalController
             {
                 (this.cellStation, this.pbWSCell),
                 (this.modulecellStation, this.pbWSModuleCell),
+                (this.modulecellStation2, this.pbWSModuleCell2),
                 (this.modulecellirStation , this.pbWSModuleCellIR),
                 (this.modulePcbaStation , this.pbWSModulePcba),
                 (this.pcbacellirStation , this.pbWSPcbaCellIR),
                 (this.packmoduleStation , this.pbWSPackModule),
+                (this.packmoduleStation2 , this.pbWSPackModule2),
                 (this.ngStation , this.pbWSNg),
             };
 
@@ -160,14 +171,21 @@ namespace REO01_ShopFloor_LocalController
             this.cellStation.Stop();
             Logger.Syslog("Stopping ModuleCellWorkStation...");
             this.modulecellStation.Stop();            
+            Logger.Syslog("Stopping ModuleCellWorkStation2...");
+            this.modulecellStation2.Stop();            
+
             Logger.Syslog("Stopping ModuleCellIRWorkStation...");
             this.modulecellirStation.Stop();                       
             Logger.Syslog("Stopping ModulePcbaWorkStation...");
             this.modulePcbaStation.Stop();
             Logger.Syslog("Stopping PcbaCellIRWorkStation...");
             this.pcbacellirStation.Stop();
+
             Logger.Syslog("Stopping PackModuleWorkStation...");
             this.packmoduleStation.Stop();
+            Logger.Syslog("Stopping PackModuleWorkStation2...");
+            this.packmoduleStation2.Stop(); 
+
             Logger.Syslog("Stopping NGWorkStation...");
             this.ngStation.Stop();
             Logger.Syslog("All Workstation stopped.");
@@ -188,25 +206,32 @@ namespace REO01_ShopFloor_LocalController
             this.productionStatusChecker.UpdateOK();
             // 更新 NG 數量
             this.productionStatusChecker.UpdateNG();
-            // 更新工況的Ui顯示
-            this.lblOkCountWS1.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulecellStation)}";
-            this.lblNgCountWS1.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulecellStation)}";
-            this.lblYieldCountWS1.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulecellStation).ToString("P2")}";
-            this.lblOkCountWS2.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.cellStation)}";
-            this.lblNgCountWS2.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.cellStation)}";
-            this.lblYieldCountWS2.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.cellStation).ToString("P2")}";
-            this.lblOkCountWS9.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulecellirStation)}";
-            this.lblNgCountWS9.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulecellirStation)}";
-            this.lblYieldCountWS9.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulecellirStation).ToString("P2")}";
-            this.lblOkCountWS10.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.packmoduleStation)}";
-            this.lblNgCountWS10.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.packmoduleStation)}";
-            this.lblYieldCountWS10.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.packmoduleStation).ToString("P2")}";
-            this.lblOkCountWS11.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulePcbaStation)}";
-            this.lblNgCountWS11.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulePcbaStation)}";
-            this.lblYieldCountWS11.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulePcbaStation).ToString("P2")}";
-            this.lblOkCountWS12.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.pcbacellirStation)}";
-            this.lblNgCountWS12.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.pcbacellirStation)}";
-            this.lblYieldCountWS12.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.pcbacellirStation).ToString("P2")}";
+            // 更新工況的Ui顯示            
+            this.lblOkCountWS1.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.cellStation)}";
+            this.lblNgCountWS1.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.cellStation)}";
+            this.lblYieldCountWS1.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.cellStation).ToString("P2")}";
+            this.lblOkCountWS2.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulecellStation)}";
+            this.lblNgCountWS2.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulecellStation)}";
+            this.lblYieldCountWS2.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulecellStation).ToString("P2")}";
+            this.lblOkCountWS3.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulecellirStation)}";
+            this.lblNgCountWS3.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulecellirStation)}";
+            this.lblYieldCountWS3.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulecellirStation).ToString("P2")}";
+            this.lblOkCountWS4.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulePcbaStation)}";
+            this.lblNgCountWS4.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulePcbaStation)}";
+            this.lblYieldCountWS4.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulePcbaStation).ToString("P2")}";
+            this.lblOkCountWS5.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.pcbacellirStation)}";
+            this.lblNgCountWS5.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.pcbacellirStation)}";
+            this.lblYieldCountWS5.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.pcbacellirStation).ToString("P2")}";
+            this.lblOkCountWS6.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.packmoduleStation)}";
+            this.lblNgCountWS6.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.packmoduleStation)}";
+            this.lblYieldCountWS6.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.packmoduleStation).ToString("P2")}";
+
+            this.lblOkCountWS102.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.modulecellStation2)}";
+            this.lblNgCountWS102.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.modulecellStation2)}";
+            this.lblYieldCountWS102.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.modulecellStation2).ToString("P2")}";
+            this.lblOkCountWS106.Text = $"{this.productionStatusChecker.GetWorkStationCountOk(this.packmoduleStation2)}";
+            this.lblNgCountWS106.Text = $"{this.productionStatusChecker.GetWorkStationCountNg(this.packmoduleStation2)}";
+            this.lblYieldCountWS106.Text = $"{this.productionStatusChecker.GetWorkStationYield(this.packmoduleStation2).ToString("P2")}";
         }
 
         private void btnSetWorkOrder_Click(object sender, EventArgs e)
@@ -274,7 +299,7 @@ namespace REO01_ShopFloor_LocalController
 
         private void hbWorker_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
         {
-            string apiUrl = "http://192.168.28.37:8800/api/heartbeat";
+            string apiUrl = "http://10.10.32.106:8800/api/heartbeat";
             this.heartBeat = 0;
             while (true)
             {

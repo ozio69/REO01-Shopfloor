@@ -131,6 +131,8 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\WorkStations\ModuleCellWorkStation2.cs" />
+    <Compile Include="Models\WorkStations\PackModuleWorkStation2.cs" />
     <Compile Include="Models\WorkStations\PcbaCellIRWorkStation.cs" />
     <Compile Include="Models\WorkStations\NGWorkStation.cs" />
     <Compile Include="Models\WorkStations\PackModuleWorkStation.cs" />

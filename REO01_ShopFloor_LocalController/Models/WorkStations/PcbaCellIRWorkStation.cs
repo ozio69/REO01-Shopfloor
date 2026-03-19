@@ -78,7 +78,7 @@ namespace REO01_ShopFloor_LocalController.Models
                         {
                             lineIndex++;
                             continue;
-                        }                        
+                        }
 
                         string[] values = SplitCsvLine(line);
 

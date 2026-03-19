@@ -420,7 +420,7 @@ namespace REO01_ShopFloor_LocalController.Models
                         else
                         {
                             // 資料表為空，回傳預設值
-                            return ("2026-01-20", "0", 0);
+                            return ("2026-03-01", "0", 0);
                         }
                     }
                 }
