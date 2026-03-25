@@ -165,7 +165,7 @@ namespace REO01_ShopFloor_LocalController
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private async void button2_Click(object sender, EventArgs e)
         {
             Logger.Syslog("Stopping CellTestWorkStation...");
             this.cellStation.Stop();
@@ -189,8 +189,19 @@ namespace REO01_ShopFloor_LocalController
             Logger.Syslog("Stopping NGWorkStation...");
             this.ngStation.Stop();
             Logger.Syslog("All Workstation stopped.");
-            this.button1.Enabled = true;
+
+            // 停止後立即禁止按下開始，並在背景等待15秒後才允許再次啟動
+            this.button1.Enabled = false;
             this.button2.Enabled = false;
+
+            // 非阻塞等待 15 秒（不顯示提示視窗）
+            await Task.Delay(TimeSpan.FromSeconds(15));
+
+            // 等待結束後若表單仍存在則允許按開始
+            if (!this.IsDisposed && !this.Disposing)
+            {
+                this.button1.Enabled = true;
+            }
         }
 
         private void Form1_Load(object sender, EventArgs e)

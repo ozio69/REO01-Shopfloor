@@ -1335,7 +1335,7 @@ namespace REO01_ShopFloor_LocalController
             this.Controls.Add(this.tabControl1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
-            this.Text = "REO01 ShopFloor LocalController V1.13";
+            this.Text = "REO01 ShopFloor LocalController V1.14";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
