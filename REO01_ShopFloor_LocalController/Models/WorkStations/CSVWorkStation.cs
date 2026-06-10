@@ -189,7 +189,6 @@ namespace REO01_ShopFloor_LocalController.Models
 
                     // 使用 HttpClient 發送資料到 API
                     string apiUrl = "http://10.10.32.106:8800/api/import"; //REO01
-                    // string apiUrl = "http://192.168.20.24:8800/api/import";
 
                     foreach (var record in records)
                     {
